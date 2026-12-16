@@ -1,4 +1,4 @@
-package com.project_test.Project.test;
+package com.project_test.Project.test.model;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
