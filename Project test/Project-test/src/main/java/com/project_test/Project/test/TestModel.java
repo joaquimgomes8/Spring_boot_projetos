@@ -1,5 +1,4 @@
 package com.project_test.Project.test;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -7,36 +6,36 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "dba_calculadora")
-public class Model {
-
+@Table(name = "model_table")
+public class TestModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Long number_1;
-    private Long number_2;
+    private String name;
+    private Long value;
+    
+    public TestModel(){
 
-    public Model() {
     }
 
     public Long getId() {
         return id;
     }
 
-    public Long getNumber_1() {
-        return number_1;
+    public String getName() {
+        return name;
     }
 
-    public Long getNumber_2() {
-        return number_2;
+    public Long getValue() {
+        return value;
     }
 
-    public void setNumber_1(Long number_1) {
-        this.number_1 = number_1;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public void setNumber_2(Long number_2) {
-        this.number_2 = number_2;
+    public void setValue(Long value) {
+        this.value = value;
     }
 
     
