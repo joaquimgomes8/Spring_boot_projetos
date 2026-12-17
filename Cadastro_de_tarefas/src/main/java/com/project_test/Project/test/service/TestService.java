@@ -2,7 +2,9 @@ package com.project_test.Project.test.service;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.project_test.Project.test.model.TarefasModel;
 import com.project_test.Project.test.repository.TarefasRepository;
@@ -21,6 +23,19 @@ public class TestService {
         return tarefasRepository.findAll();
     }
 
+    // Find by ID
+    public TarefasModel findById(Long id) {
+        return tarefasRepository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Tarefa não encontrada. ID: " + id
+            ));
+    }
+    //Buscar por string
+    public List<TarefasModel> findByCompleted(Boolean completed) {
+        return tarefasRepository.findByCompleted(completed);
+    }
+
     // Post
     public TarefasModel save(TarefasModel model) {
         return tarefasRepository.save(model);
@@ -35,14 +50,17 @@ public class TestService {
         return true;
     }
 
-    //Atualizar
+    // Atualizar
     public Optional<TarefasModel> atualizar(Long id, TarefasModel novosDados) {
         return tarefasRepository.findById(id).map(tarefa -> {
-            tarefa.setTitle(novosDados.getTitle());
-            tarefa.setCompleted(novosDados.isCompleted());
+            tarefa.setTitle(novosDados.getTitle()); //alterar para variavel
+            tarefa.setDescription(novosDados.getDescription()); //alterar para variavel
+            tarefa.setCompleted(novosDados.isCompleted()); //alterar para variavel
+
             return tarefasRepository.save(tarefa);
         });
     }
+
 
 
 }

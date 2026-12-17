@@ -2,6 +2,8 @@ package com.project_test.Project.test.controller;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -20,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 @RestController
 @CrossOrigin(origins = "*")
 @Validated
+
 public class TarefasController {
 
     private final TestService service;
@@ -31,6 +34,16 @@ public class TarefasController {
     @GetMapping("/findall")
     public List<TarefasModel> findAll(){
         return service.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<TarefasModel> findById(@PathVariable Long id) {
+        return ResponseEntity.ok(service.findById(id));
+    }
+
+    @GetMapping("/completed/{completed}")
+    public List<TarefasModel> findByCompleted(@PathVariable Boolean completed) {
+        return service.findByCompleted(completed);
     }
 
     @PostMapping("/post")
@@ -47,10 +60,10 @@ public class TarefasController {
         return ResponseEntity.noContent().build();
     }
 
-        @PutMapping("/put/{id}")
+    @PutMapping("/put/{id}")
     public ResponseEntity<TarefasModel> atualizar(
-            @PathVariable Long id,
-            @Validated @RequestBody TarefasModel tarefa) {
+         @PathVariable Long id,
+        @Validated @RequestBody TarefasModel tarefa) {
  
         Optional<TarefasModel> atualizado = service.atualizar(id, tarefa);
  
@@ -59,5 +72,5 @@ public class TarefasController {
         }
         return ResponseEntity.ok(atualizado.get());    
         }
-    }
+}
 
