@@ -1,0 +1,738 @@
+================================================================================
+  PROJETOS PRÁTICOS EM SPRING BOOT
+  Do absoluto básico ao nível intermediário, rumo a Desenvolvedor Java Júnior
+================================================================================
+
+COMO USAR ESTE ARQUIVO
+--------------------------------------------------------------------------------
+- Faça os projetos NA ORDEM. Cada um reaproveita o que o anterior ensinou.
+- Aqui só estão os desafios e os requisitos. Quem escreve o código é você.
+- Só passe para o próximo projeto quando o atual funcionar de ponta a ponta
+  (do Postman ou do navegador até o banco de dados e de volta).
+- Suba CADA projeto no GitHub, mesmo os simples, com um README (veja a seção
+  "Checklist de portfólio" no final).
+- Consultar documentação e pesquisar erros é normal. Copiar e colar código
+  que você não entende não ensina nada.
+
+NÍVEIS DE DIFICULDADE
+--------------------------------------------------------------------------------
+  1/5  Iniciante        3/5  Intermediário inicial
+  2/5  Básico           4/5  Intermediário
+                        5/5  Intermediário avançado (projeto de portfólio)
+
+VISÃO GERAL DA SEQUÊNCIA
+--------------------------------------------------------------------------------
+  FASE 1 - Fundamentos do Spring Web
+    01. Calculadora ............................. 1/5
+    02. Lista de tarefas em memória ............. 1/5
+
+  FASE 2 - Persistência e CRUD
+    03. Lista de tarefas com banco de dados ..... 2/5
+    04. Cadastro de usuários .................... 2/5
+
+  FASE 3 - Relacionamentos e regras de negócio
+    05. Produtos e categorias ................... 3/5
+    06. Biblioteca (livros, autores, empréstimos) 3/5
+    07. Consulta de CEP (API externa) ........... 3/5
+    08. Gestão de frota (veículos e motoristas) . 3/5
+
+  FASE 4 - Segurança e qualidade
+    09. Notas pessoais com login e JWT .......... 4/5
+    10. Testes automatizados .................... 4/5
+
+  FASE 5 - Projeto final de portfólio
+    11. Mini TMS (gestão de cargas) ............. 5/5
+
+  Projetos extras opcionais ao final do arquivo.
+
+
+================================================================================
+  FASE 1 - FUNDAMENTOS DO SPRING WEB
+================================================================================
+
+
+--------------------------------------------------------------------------------
+PROJETO 01 - CALCULADORA
+--------------------------------------------------------------------------------
+Dificuldade: 1/5
+
+OBJETIVO
+  Criar uma API de calculadora e uma página HTML simples que a consome.
+  Entender como uma requisição chega ao Controller, passa pelo Service e volta.
+
+FUNCIONALIDADES
+  - Somar, subtrair, multiplicar e dividir dois números.
+  - Potência e resto da divisão.
+  - Bloquear divisão por zero com uma mensagem de erro clara.
+  - Histórico das últimas 10 operações (guardado em memória).
+  - Limpar o histórico.
+
+CONCEITOS A PRATICAR
+  - Estrutura de um projeto Maven e o pom.xml
+  - Classe principal e @SpringBootApplication
+  - @RestController, @RequestMapping, @GetMapping, @DeleteMapping
+  - @RequestParam
+  - @Service e injeção de dependências pelo construtor
+  - Separação de responsabilidades: Controller não faz conta, Service não conhece HTTP
+  - Lançar e tratar exceções simples
+  - ResponseEntity e status 200 e 400
+  - Servir HTML da pasta src/main/resources/static
+
+TECNOLOGIAS
+  Java 17+, Spring Boot 3.x, Spring Web, Maven, HTML + JavaScript (fetch).
+  Banco de dados: nenhum.
+
+ENDPOINTS
+  GET     /api/calculadora?a=10&b=5&operacao=somar
+  GET     /api/calculadora/historico
+  DELETE  /api/calculadora/historico
+
+CRITÉRIO DE CONCLUSÃO
+  Você consegue explicar, sem olhar o código, o caminho completo de uma conta:
+  HTML -> Controller -> Service -> Controller -> HTML.
+
+
+--------------------------------------------------------------------------------
+PROJETO 02 - LISTA DE TAREFAS EM MEMÓRIA
+--------------------------------------------------------------------------------
+Dificuldade: 1/5
+
+OBJETIVO
+  Criar o primeiro CRUD completo, guardando os dados numa lista Java.
+  Ainda sem banco, para focar nos verbos HTTP e na estrutura da API.
+
+FUNCIONALIDADES
+  - Criar tarefa (título e descrição).
+  - Listar todas as tarefas.
+  - Buscar uma tarefa pelo id.
+  - Editar título e descrição.
+  - Marcar como concluída.
+  - Excluir tarefa.
+  - Retornar erro 404 quando o id não existir.
+
+CONCEITOS A PRATICAR
+  - Os quatro verbos: GET, POST, PUT, DELETE (e PATCH para concluir)
+  - @RequestBody e @PathVariable
+  - Classe de modelo (POJO) com atributos, construtor, getters e setters
+  - ArrayList e geração de ids sequenciais
+  - Optional
+  - Status HTTP: 200, 201, 204, 404
+  - ResponseEntity
+  - Perceber o limite da memória: ao reiniciar a aplicação, tudo se perde
+
+TECNOLOGIAS
+  Java 17+, Spring Boot 3.x, Spring Web, Maven, Postman, HTML + JavaScript.
+  Banco de dados: nenhum (lista em memória).
+
+ENDPOINTS
+  GET     /tarefas
+  GET     /tarefas/{id}
+  POST    /tarefas
+  PUT     /tarefas/{id}
+  PATCH   /tarefas/{id}/concluir
+  DELETE  /tarefas/{id}
+
+CRITÉRIO DE CONCLUSÃO
+  Todos os endpoints testados no Postman, incluindo os casos de erro
+  (id inexistente, JSON mal formado).
+
+
+================================================================================
+  FASE 2 - PERSISTÊNCIA E CRUD
+================================================================================
+
+
+--------------------------------------------------------------------------------
+PROJETO 03 - LISTA DE TAREFAS COM BANCO DE DADOS
+--------------------------------------------------------------------------------
+Dificuldade: 2/5
+
+OBJETIVO
+  Refazer o Projeto 02 trocando a lista em memória por um banco de dados real.
+  É aqui que Entity e Repository entram em cena.
+
+FUNCIONALIDADES
+  - Tudo do Projeto 02, agora persistido.
+  - Data de criação preenchida automaticamente.
+  - Listar apenas tarefas concluídas ou apenas pendentes.
+  - Buscar tarefas pelo título (busca parcial, sem diferenciar maiúsculas).
+  - Listar ordenado por data de criação.
+
+CONCEITOS A PRATICAR
+  - @Entity, @Table, @Id, @GeneratedValue
+  - Interface JpaRepository e os métodos prontos (save, findAll, findById, deleteById)
+  - Query methods: findByConcluida, findByTituloContainingIgnoreCase
+  - Ordenação com Sort
+  - Configuração do banco no application.properties
+  - Console do H2 para conferir os dados
+  - Arquitetura em camadas: Controller -> Service -> Repository -> Entity
+  - Diferença entre Entity e a resposta da API (primeiro contato com a ideia de DTO)
+
+TECNOLOGIAS
+  Java 17+, Spring Boot 3.x, Spring Web, Spring Data JPA, Maven.
+  Banco de dados: H2 (em memória) no início.
+  Desafio: depois que funcionar, trocar para PostgreSQL ou MySQL.
+
+ENDPOINTS
+  GET     /tarefas
+  GET     /tarefas?concluida=true
+  GET     /tarefas/buscar?titulo=estudar
+  GET     /tarefas/{id}
+  POST    /tarefas
+  PUT     /tarefas/{id}
+  PATCH   /tarefas/{id}/concluir
+  DELETE  /tarefas/{id}
+
+CRITÉRIO DE CONCLUSÃO
+  Você reinicia a aplicação (com PostgreSQL/MySQL) e os dados continuam lá.
+  Você consegue explicar o que o Hibernate faz com a sua @Entity.
+
+
+--------------------------------------------------------------------------------
+PROJETO 04 - CADASTRO DE USUÁRIOS
+--------------------------------------------------------------------------------
+Dificuldade: 2/5
+
+OBJETIVO
+  Criar uma API de usuários com validação de dados e sem expor informação
+  sensível. Primeiro contato real com DTOs.
+
+FUNCIONALIDADES
+  - Cadastrar usuário (nome, e-mail, senha, data de nascimento).
+  - Listar, buscar por id, atualizar e excluir.
+  - Impedir e-mail duplicado (retornar 409 Conflict).
+  - Nunca devolver a senha nas respostas.
+  - Salvar a senha criptografada, nunca em texto puro.
+  - Rejeitar dados inválidos com mensagens claras.
+
+CONCEITOS A PRATICAR
+  - DTO de entrada (request) e DTO de saída (response)
+  - Conversão manual Entity <-> DTO
+  - Bean Validation: @NotBlank, @Email, @Size, @Past
+  - @Valid no Controller
+  - Constraint de unicidade no banco (unique)
+  - BCryptPasswordEncoder para criptografar senha
+  - Status HTTP: 201, 400, 404, 409
+  - Por que a Entity não deve ser exposta diretamente na API
+
+TECNOLOGIAS
+  Java 17+, Spring Boot 3.x, Spring Web, Spring Data JPA, Validation,
+  spring-security-crypto (apenas para o BCrypt).
+  Banco de dados: H2 ou PostgreSQL.
+
+ENDPOINTS
+  POST    /usuarios
+  GET     /usuarios
+  GET     /usuarios/{id}
+  PUT     /usuarios/{id}
+  DELETE  /usuarios/{id}
+
+CRITÉRIO DE CONCLUSÃO
+  Ao abrir a tabela no banco, a senha aparece como um hash (e não como texto).
+  Cada tipo de dado inválido devolve uma mensagem de erro compreensível.
+
+
+================================================================================
+  FASE 3 - RELACIONAMENTOS E REGRAS DE NEGÓCIO
+================================================================================
+
+
+--------------------------------------------------------------------------------
+PROJETO 05 - PRODUTOS E CATEGORIAS
+--------------------------------------------------------------------------------
+Dificuldade: 3/5
+
+OBJETIVO
+  Trabalhar com duas tabelas relacionadas e com listagens que crescem
+  (paginação e filtros).
+
+FUNCIONALIDADES
+  - CRUD de categorias.
+  - CRUD de produtos (nome, descrição, preço, estoque, categoria).
+  - Todo produto pertence a uma categoria.
+  - Listar produtos de uma categoria.
+  - Filtrar produtos por faixa de preço.
+  - Listagem paginada e ordenável.
+  - Não permitir excluir uma categoria que ainda tem produtos.
+  - Não permitir preço negativo nem estoque negativo.
+
+CONCEITOS A PRATICAR
+  - Relacionamento @ManyToOne e @OneToMany
+  - Chave estrangeira e como o JPA a representa
+  - Lazy x Eager loading (e o problema de serialização infinita no JSON)
+  - Pageable, Page e parâmetros page, size, sort
+  - Consultas customizadas (@Query ou query methods)
+  - BigDecimal para valores monetários
+  - Regras de negócio dentro do Service
+  - DTOs para evitar devolver a árvore inteira de objetos
+
+TECNOLOGIAS
+  Java 17+, Spring Boot 3.x, Spring Web, Spring Data JPA, Validation.
+  Banco de dados: PostgreSQL ou MySQL.
+
+ENDPOINTS
+  POST    /categorias
+  GET     /categorias
+  GET     /categorias/{id}
+  PUT     /categorias/{id}
+  DELETE  /categorias/{id}
+  GET     /categorias/{id}/produtos
+  POST    /produtos
+  GET     /produtos?page=0&size=10&sort=preco,asc
+  GET     /produtos?precoMin=10&precoMax=100
+  GET     /produtos/{id}
+  PUT     /produtos/{id}
+  DELETE  /produtos/{id}
+
+CRITÉRIO DE CONCLUSÃO
+  Você desenha à mão o diagrama das duas tabelas e identifica onde fica a
+  chave estrangeira. Você sabe explicar por que o JSON entrou em loop (se isso
+  aconteceu) e como resolveu.
+
+
+--------------------------------------------------------------------------------
+PROJETO 06 - BIBLIOTECA (LIVROS, AUTORES E EMPRÉSTIMOS)
+--------------------------------------------------------------------------------
+Dificuldade: 3/5
+
+OBJETIVO
+  Praticar regras de negócio mais ricas e o tratamento global de exceções,
+  com respostas de erro padronizadas.
+
+FUNCIONALIDADES
+  - CRUD de autores e de livros.
+  - Um livro pode ter vários autores, e um autor pode ter vários livros.
+  - Cadastro de leitores.
+  - Registrar empréstimo de um livro para um leitor.
+  - Registrar devolução.
+  - Regras: livro indisponível não pode ser emprestado; um leitor pode ter no
+    máximo 3 empréstimos em aberto; não devolver um livro já devolvido.
+  - Listar empréstimos em aberto e histórico de um leitor.
+  - Buscar livros por título ou autor.
+
+CONCEITOS A PRATICAR
+  - Relacionamento @ManyToMany (e quando criar uma entidade própria, como Emprestimo)
+  - Enum para status (ex.: ABERTO, DEVOLVIDO)
+  - Exceções personalizadas (RecursoNaoEncontradoException, RegraDeNegocioException)
+  - @RestControllerAdvice e @ExceptionHandler
+  - Formato único de erro, por exemplo:
+      { "timestamp": "...", "status": 422, "erro": "...", "mensagem": "...", "caminho": "..." }
+  - Transações com @Transactional
+  - Datas: LocalDate e LocalDateTime
+  - Códigos de status mais precisos: 400, 404, 409, 422
+
+TECNOLOGIAS
+  Java 17+, Spring Boot 3.x, Spring Web, Spring Data JPA, Validation.
+  Banco de dados: PostgreSQL ou MySQL.
+
+ENDPOINTS
+  POST    /autores
+  GET     /autores
+  POST    /livros
+  GET     /livros?titulo=java
+  GET     /livros/{id}
+  POST    /leitores
+  GET     /leitores/{id}/emprestimos
+  POST    /emprestimos
+  PATCH   /emprestimos/{id}/devolver
+  GET     /emprestimos?status=ABERTO
+
+CRITÉRIO DE CONCLUSÃO
+  Nenhum erro devolve stack trace para o cliente. Todos os erros têm o mesmo
+  formato de JSON, vindo de um único lugar do código.
+
+
+--------------------------------------------------------------------------------
+PROJETO 07 - CONSULTA DE CEP (CONSUMINDO UMA API EXTERNA)
+--------------------------------------------------------------------------------
+Dificuldade: 3/5
+
+OBJETIVO
+  Fazer a sua aplicação chamar outra API e usar a resposta no seu próprio
+  cadastro. É muito comum no trabalho real (pagamento, CEP, clima, etc.).
+
+FUNCIONALIDADES
+  - Consultar um CEP e devolver o endereço.
+  - Cadastrar cliente informando apenas nome e CEP; o endereço é preenchido
+    automaticamente a partir da API externa.
+  - Tratar CEP com formato inválido.
+  - Tratar CEP inexistente.
+  - Tratar a API externa fora do ar ou lenta (tempo limite).
+
+CONCEITOS A PRATICAR
+  - RestClient (Spring Boot 3.2+) ou RestTemplate
+  - DTO para mapear o JSON da API externa
+  - Ignorar campos desconhecidos do JSON
+  - Tratamento de erros HTTP vindos de terceiros
+  - Timeout de conexão e de leitura
+  - Separar uma classe/serviço responsável pela chamada externa
+  - Validação de CEP com expressão regular (@Pattern)
+  - Variáveis de configuração no application.properties (URL base da API)
+
+TECNOLOGIAS
+  Java 17+, Spring Boot 3.x, Spring Web, Spring Data JPA, Validation.
+  API sugerida: ViaCEP (gratuita e sem cadastro).
+  Banco de dados: H2 ou PostgreSQL.
+
+ENDPOINTS
+  GET     /enderecos/cep/{cep}
+  POST    /clientes
+  GET     /clientes
+  GET     /clientes/{id}
+
+CRITÉRIO DE CONCLUSÃO
+  Se você desligar a internet, a sua API responde com um erro claro
+  (e não com 500 e stack trace).
+
+
+--------------------------------------------------------------------------------
+PROJETO 08 - GESTÃO DE FROTA (VEÍCULOS E MOTORISTAS)
+--------------------------------------------------------------------------------
+Dificuldade: 3/5
+
+OBJETIVO
+  Consolidar tudo da Fase 3 num projeto próximo do mundo da logística,
+  que será a base do projeto final.
+
+FUNCIONALIDADES
+  - CRUD de motoristas (nome, CPF, número da CNH, categoria da CNH).
+  - CRUD de veículos (placa, tipo, categoria, ano/modelo, cidade).
+  - Placa única e em formato válido.
+  - Associar um veículo a um motorista.
+  - Um veículo só pode ter um motorista por vez.
+  - Listar veículos por categoria (LEVE, MEDIO, PESADO).
+  - Listar veículos de um motorista.
+  - Listagem paginada com filtro por placa.
+  - Inativar veículo em vez de apagar (exclusão lógica).
+
+CONCEITOS A PRATICAR
+  - @OneToMany / @ManyToOne com regras de associação
+  - Enum para categorias, com conversão correta no banco (@Enumerated)
+  - Validação de CPF e de placa (formato)
+  - Exclusão lógica (campo "ativo")
+  - Filtros combinados e paginação
+  - DTOs separados para criação, atualização e resposta
+  - Tratamento global de exceções reaproveitado do Projeto 06
+  - Front-end HTML simples consumindo a API (lista + formulário de cadastro)
+
+TECNOLOGIAS
+  Java 17+, Spring Boot 3.x, Spring Web, Spring Data JPA, Validation.
+  Banco de dados: PostgreSQL ou MySQL.
+  Front: HTML + CSS + JavaScript (fetch), servido da pasta static.
+
+ENDPOINTS
+  POST    /motoristas
+  GET     /motoristas
+  GET     /motoristas/{id}
+  PUT     /motoristas/{id}
+  DELETE  /motoristas/{id}
+  POST    /veiculos
+  GET     /veiculos?categoria=PESADO&placa=QQV&page=0&size=10
+  GET     /veiculos/{id}
+  PUT     /veiculos/{id}
+  PATCH   /veiculos/{id}/inativar
+  PUT     /veiculos/{id}/motorista/{motoristaId}
+  GET     /motoristas/{id}/veiculos
+
+CRITÉRIO DE CONCLUSÃO
+  Você usa a tela HTML para cadastrar um veículo, o associa a um motorista
+  e vê o resultado na listagem, tudo funcionando com o banco real.
+
+
+================================================================================
+  FASE 4 - SEGURANÇA E QUALIDADE
+================================================================================
+
+
+--------------------------------------------------------------------------------
+PROJETO 09 - NOTAS PESSOAIS COM LOGIN E JWT
+--------------------------------------------------------------------------------
+Dificuldade: 4/5
+
+OBJETIVO
+  Proteger uma API com autenticação e autorização. Cada usuário enxerga
+  apenas os seus próprios dados.
+
+FUNCIONALIDADES
+  - Registrar usuário.
+  - Fazer login e receber um token JWT.
+  - CRUD de notas (título, conteúdo), acessível só com token válido.
+  - Cada usuário vê, edita e apaga apenas as próprias notas.
+  - Dois perfis: USER e ADMIN.
+  - ADMIN pode listar todos os usuários; USER não pode.
+  - Token expirado ou inválido devolve 401.
+  - Usuário sem permissão devolve 403.
+
+CONCEITOS A PRATICAR
+  - Spring Security: SecurityFilterChain
+  - Diferença entre autenticação (quem é você) e autorização (o que pode fazer)
+  - UserDetails e UserDetailsService
+  - Filtro de requisição (OncePerRequestFilter) para validar o token
+  - Geração e validação de JWT (claims, expiração, assinatura)
+  - Aplicação stateless (sem sessão no servidor)
+  - Roles e regras por rota
+  - Obter o usuário logado dentro do Controller/Service
+  - Guardar o segredo do JWT fora do código (variável de ambiente)
+  - Habilitar CORS de forma controlada
+
+TECNOLOGIAS
+  Java 17+, Spring Boot 3.x, Spring Web, Spring Data JPA, Spring Security,
+  Validation, biblioteca JWT (jjwt ou a do próprio Spring).
+  Banco de dados: PostgreSQL ou MySQL.
+
+ENDPOINTS
+  POST    /auth/registrar          (público)
+  POST    /auth/login              (público)
+  GET     /notas                   (autenticado - só as do usuário)
+  GET     /notas/{id}              (autenticado)
+  POST    /notas                   (autenticado)
+  PUT     /notas/{id}              (autenticado)
+  DELETE  /notas/{id}              (autenticado)
+  GET     /admin/usuarios          (somente ADMIN)
+
+CRITÉRIO DE CONCLUSÃO
+  Um usuário A tenta abrir a nota do usuário B pelo id e recebe erro.
+  Chamar qualquer rota protegida sem token retorna 401.
+
+
+--------------------------------------------------------------------------------
+PROJETO 10 - TESTES AUTOMATIZADOS
+--------------------------------------------------------------------------------
+Dificuldade: 4/5
+
+OBJETIVO
+  Adicionar testes a um projeto que você já fez (recomendado: Projeto 06
+  ou Projeto 08). Quase toda vaga júnior pede noção de testes.
+
+FUNCIONALIDADES (o que você deve entregar)
+  - Testes unitários das regras de negócio do Service.
+  - Testes dos Controllers simulando requisições HTTP.
+  - Testes dos Repositories com banco em memória.
+  - Pelo menos um teste de integração do fluxo completo.
+  - Relatório de cobertura (meta: 70% nas classes de Service).
+
+CONCEITOS A PRATICAR
+  - JUnit 5: @Test, @BeforeEach, assertions
+  - Mockito: @Mock, @InjectMocks, when/thenReturn, verify
+  - @WebMvcTest e MockMvc (testar o Controller isolado)
+  - @DataJpaTest (testar o Repository)
+  - @SpringBootTest (teste de integração)
+  - Padrão Arrange / Act / Assert (preparar, executar, verificar)
+  - Testar caminho feliz E caminhos de erro
+  - Nomear testes de forma descritiva
+  - Cobertura de código com JaCoCo
+
+TECNOLOGIAS
+  JUnit 5, Mockito, Spring Boot Test, MockMvc, H2 para testes, JaCoCo.
+
+O QUE TESTAR (EXEMPLOS)
+  - Salvar com dados válidos devolve o objeto salvo.
+  - Salvar com e-mail/placa duplicado lança a exceção esperada.
+  - Buscar id inexistente lança RecursoNaoEncontradoException.
+  - Regra de negócio bloqueando a operação (ex.: limite de 3 empréstimos).
+  - POST com JSON inválido devolve 400.
+  - GET de um id inexistente devolve 404.
+  - Repository: busca por filtro devolve só os registros certos.
+
+CRITÉRIO DE CONCLUSÃO
+  Mínimo de 20 testes passando. Você consegue explicar a diferença entre
+  teste unitário e teste de integração e dizer quando usa cada um.
+
+
+================================================================================
+  FASE 5 - PROJETO FINAL DE PORTFÓLIO
+================================================================================
+
+
+--------------------------------------------------------------------------------
+PROJETO 11 - MINI TMS (GESTÃO DE CARGAS)
+--------------------------------------------------------------------------------
+Dificuldade: 5/5
+
+OBJETIVO
+  Construir uma API REST completa que simula um sistema real de transporte
+  de cargas. É o projeto que você apresenta numa entrevista.
+
+FUNCIONALIDADES
+  Autenticação
+  - Registro e login com JWT. Perfis: ADMIN e OPERADOR.
+
+  Cadastros
+  - Motoristas, veículos e clientes (do Projeto 08 e do Projeto 07).
+  - Endereço do cliente preenchido por CEP via API externa.
+
+  Cargas
+  - Cadastrar carga (descrição, peso, origem, destino, cliente, valor).
+  - Fluxo de status: CRIADA -> ATRIBUIDA -> EM_TRANSITO -> ENTREGUE
+    (e CANCELADA, permitido apenas antes de EM_TRANSITO).
+  - Atribuir uma carga a um motorista e a um veículo.
+  - Registrar cada mudança de status num histórico (data, status, usuário).
+
+  Regras de negócio
+  - Veículo só pode receber carga se estiver ativo e disponível.
+  - Motorista não pode ter duas cargas EM_TRANSITO ao mesmo tempo.
+  - O peso da carga não pode exceder a capacidade do veículo.
+  - Transições de status inválidas devem ser rejeitadas
+    (ex.: ENTREGUE -> CRIADA).
+  - Somente ADMIN pode cancelar uma carga ou excluir cadastros.
+
+  Consultas
+  - Listar cargas com filtros combinados (status, motorista, cliente, período).
+  - Paginação e ordenação em todas as listagens.
+  - Resumo: quantidade de cargas por status.
+
+  Qualidade e entrega
+  - Erros padronizados com @RestControllerAdvice.
+  - Pelo menos 30 testes automatizados.
+  - Documentação interativa da API com Swagger/OpenAPI.
+  - Aplicação e banco rodando com Docker Compose.
+  - README completo no GitHub.
+
+CONCEITOS A PRATICAR
+  - Tudo dos projetos anteriores, trabalhando junto
+  - Máquina de estados (validar transições de status)
+  - Entidade de histórico/auditoria
+  - Enum com regras embutidas
+  - Consultas dinâmicas com filtros opcionais (Specification ou @Query)
+  - Organização de pacotes numa aplicação maior
+  - Perfis do Spring (dev e prod) com application-dev e application-prod
+  - Variáveis de ambiente para senhas e segredos
+  - Documentação de API (springdoc-openapi)
+  - Dockerfile e docker-compose.yml
+  - Migrações de banco com Flyway (opcional, diferencial)
+
+TECNOLOGIAS
+  Java 17+, Spring Boot 3.x, Spring Web, Spring Data JPA, Spring Security,
+  JWT, Validation, JUnit 5, Mockito, springdoc-openapi, Docker, Docker Compose,
+  Maven, Git/GitHub.
+  Banco de dados: PostgreSQL (obrigatório neste projeto).
+
+ENDPOINTS
+  Autenticação
+    POST    /auth/registrar
+    POST    /auth/login
+
+  Clientes
+    POST    /clientes
+    GET     /clientes
+    GET     /clientes/{id}
+    PUT     /clientes/{id}
+    DELETE  /clientes/{id}                  (ADMIN)
+
+  Motoristas
+    POST    /motoristas
+    GET     /motoristas
+    GET     /motoristas/{id}
+    PUT     /motoristas/{id}
+    DELETE  /motoristas/{id}                (ADMIN)
+
+  Veículos
+    POST    /veiculos
+    GET     /veiculos
+    GET     /veiculos/{id}
+    PUT     /veiculos/{id}
+    PATCH   /veiculos/{id}/inativar
+
+  Cargas
+    POST    /cargas
+    GET     /cargas?status=EM_TRANSITO&motoristaId=1&page=0&size=10
+    GET     /cargas/{id}
+    PUT     /cargas/{id}
+    PATCH   /cargas/{id}/atribuir           (corpo: motoristaId e veiculoId)
+    PATCH   /cargas/{id}/iniciar-transporte
+    PATCH   /cargas/{id}/entregar
+    PATCH   /cargas/{id}/cancelar           (ADMIN)
+    GET     /cargas/{id}/historico
+    GET     /cargas/resumo
+
+CRITÉRIO DE CONCLUSÃO
+  Alguém que nunca viu o projeto consegue, só pelo README, subir tudo com
+  um único comando (docker compose up), abrir o Swagger, fazer login e
+  percorrer uma carga de CRIADA até ENTREGUE.
+
+
+================================================================================
+  PROJETOS EXTRAS OPCIONAIS
+  (para treinar mais, se sobrar tempo ou se algum conceito ficou fraco)
+================================================================================
+
+  - Encurtador de URLs (3/5)
+      Gera um código curto para uma URL longa e redireciona (HTTP 302).
+      Treina: geração de código único, redirecionamento, contador de acessos.
+
+  - Controle financeiro pessoal (3/5)
+      Receitas e despesas por categoria, com saldo e resumo mensal.
+      Treina: BigDecimal, consultas com agrupamento, filtros por período.
+
+  - Agenda de contatos (2/5)
+      CRUD com busca, telefones múltiplos por contato e favoritos.
+      Treina: @OneToMany simples, busca por texto.
+
+  - Fórum/Blog (4/5)
+      Posts, comentários, curtidas e paginação, com login.
+      Treina: múltiplos relacionamentos, autorização por dono do recurso.
+
+  - Sistema de reservas (4/5)
+      Reserva de salas ou quadras por horário, sem permitir conflito.
+      Treina: regras de data/hora, consulta de conflito, transações.
+
+
+================================================================================
+  CHECKLIST DE PORTFÓLIO (PARA CADA PROJETO NO GITHUB)
+================================================================================
+
+REPOSITÓRIO
+  [ ] Nome claro e em minúsculas, com hífens (ex.: mini-tms-api).
+  [ ] Arquivo .gitignore configurado (target/, .idea/, *.log, .env).
+  [ ] Nenhuma senha, chave ou token no código. Use variáveis de ambiente.
+  [ ] Commits pequenos e com mensagens descritivas
+      (ex.: "Adiciona validação de placa duplicada").
+  [ ] Sem código comentado e sem arquivos soltos que não servem para nada.
+
+README (o primeiro arquivo que o recrutador abre)
+  [ ] O que o projeto faz, em 2 ou 3 linhas.
+  [ ] Tecnologias usadas.
+  [ ] Como rodar o projeto, passo a passo.
+  [ ] Lista dos endpoints principais, com exemplo de requisição e resposta.
+  [ ] Regras de negócio implementadas.
+  [ ] Como rodar os testes.
+  [ ] Prints da tela (se tiver HTML) ou do Swagger.
+  [ ] Diagrama simples das tabelas e dos relacionamentos.
+
+CÓDIGO
+  [ ] Pacotes organizados (controller, service, repository, model, dto, exception).
+  [ ] Nomes de classes, métodos e variáveis claros.
+  [ ] Controller sem regra de negócio; Service sem HTTP.
+  [ ] Respostas com os status HTTP corretos.
+  [ ] Erros tratados de forma padronizada.
+
+COMO LEVAR PARA A ENTREVISTA
+  - Escolha 2 ou 3 projetos para fixar no seu perfil do GitHub
+    (sugestão: 08, 09 e 11).
+  - Para cada um, saiba responder: Por que você organizou assim? Qual foi o
+    maior problema que enfrentou? O que melhoraria se tivesse mais tempo?
+  - Não esconda o que você ainda não domina. Explicar bem um projeto
+    simples vale mais do que apresentar um complexo que você não entende.
+
+
+================================================================================
+  ORIENTAÇÕES FINAIS
+================================================================================
+
+1. Priorize ENTENDER. Terminar rápido sem compreender não te ajuda na
+   entrevista nem no trabalho.
+
+2. Sempre que travar, siga esta ordem: ler a mensagem de erro inteira,
+   procurar a PRIMEIRA linha que cita uma classe sua, pesquisar a mensagem,
+   e só depois pedir ajuda.
+
+3. Quebre os projetos de propósito: mande JSON inválido, id inexistente,
+   campo vazio. Ver como o sistema reage ensina muito.
+
+4. Revise projetos antigos depois de aprender algo novo. Refatorar o
+   Projeto 03 depois do Projeto 06 é um bom exercício.
+
+5. Mantenha o ritmo: poucas horas por dia, todos os dias, rendem mais do
+   que maratonas esporádicas.
+
+Bons estudos!
