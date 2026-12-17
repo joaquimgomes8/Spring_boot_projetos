@@ -1,5 +1,7 @@
 package com.project_test.Project.test.service;
 import java.util.List;
+import java.util.Optional;
+
 import org.springframework.stereotype.Service;
 
 import com.project_test.Project.test.model.TarefasModel;
@@ -32,5 +34,15 @@ public class TestService {
         tarefasRepository.deleteById(id);
         return true;
     }
+
+    //Atualizar
+    public Optional<TarefasModel> atualizar(Long id, TarefasModel novosDados) {
+        return tarefasRepository.findById(id).map(tarefa -> {
+            tarefa.setTitle(novosDados.getTitle());
+            tarefa.setCompleted(novosDados.isCompleted());
+            return tarefasRepository.save(tarefa);
+        });
+    }
+
 
 }

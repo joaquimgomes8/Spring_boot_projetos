@@ -12,7 +12,7 @@ public class TarefasModel {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String title;
-    private Long description;
+    private String description;
     private boolean completed;
 
     public TarefasModel() {
@@ -26,7 +26,7 @@ public class TarefasModel {
         return title;
     }
 
-    public Long getDescription() {
+    public String getDescription() {
         return description;
     }
 
@@ -38,7 +38,7 @@ public class TarefasModel {
         this.title = title;
     }
 
-    public void setDescription(Long description) {
+    public void setDescription(String description) {
         this.description = description;
     }
 
