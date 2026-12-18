@@ -7,6 +7,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.project_test.Project.test.model.CalculadoraModel;
 import com.project_test.Project.test.service.CalculadoraService;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 @RestController
 @RequestMapping("/calculadora")
@@ -23,4 +26,10 @@ public class CalculadoraController {
     public List<CalculadoraModel> findAll() {
         return calculadoraService.findAll();
     }
+
+    @PostMapping("/post")
+    public CalculadoraModel postMethodName(@RequestBody CalculadoraModel entity) {
+        return calculadoraService.save(entity);
+    }
+    
 }

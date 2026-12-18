@@ -15,4 +15,8 @@ public class CalculadoraService {
     public List<CalculadoraModel> findAll() {
         return calculadoraRepository.findAll();
     }
+
+    public CalculadoraModel save(CalculadoraModel calculadoraModel) {
+        return calculadoraRepository.save(calculadoraModel);
+    }
 }
