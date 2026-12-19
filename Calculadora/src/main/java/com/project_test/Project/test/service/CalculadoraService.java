@@ -12,11 +12,31 @@ public class CalculadoraService {
         this.calculadoraRepository = calculadoraRepository;
     }
 
+    //Get
     public List<CalculadoraModel> findAll() {
         return calculadoraRepository.findAll();
     }
 
+    //Post
     public CalculadoraModel save(CalculadoraModel calculadoraModel) {
         return calculadoraRepository.save(calculadoraModel);
     }
+
+    //Somar number_1 + number_2
+    public Long somar(Long number_1, Long number_2){
+        return number_1 + number_2;
+    }
+
+    //Somar com DBA
+    public Long somar_dba(Long id){
+        CalculadoraModel calculadoraModel = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Registro nao encontrado no banco."));
+
+        return calculadoraModel.GetNumber_1() + calculadoraModel.GetNumber_2();
+    }
+
+
+
+
+    // Fim
 }

@@ -1,14 +1,9 @@
 package com.project_test.Project.test.controller;
 import java.util.List;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import com.project_test.Project.test.model.CalculadoraModel;
 import com.project_test.Project.test.service.CalculadoraService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 
 @RestController
@@ -22,14 +17,28 @@ public class CalculadoraController {
         this.calculadoraService = calculadoraService;
     }
 
+    //Get
     @GetMapping("/findall")
     public List<CalculadoraModel> findAll() {
         return calculadoraService.findAll();
     }
 
+    // Post
     @PostMapping("/post")
     public CalculadoraModel postMethodName(@RequestBody CalculadoraModel entity) {
         return calculadoraService.save(entity);
     }
-    
+
+    // Somar
+    @GetMapping("/somar")
+    public Long somar(
+            @RequestParam Long number_1,
+            @RequestParam Long number_2){
+
+        return calculadoraService.somar(number_1, number_2);
+    }
+
+
+
+
 }
