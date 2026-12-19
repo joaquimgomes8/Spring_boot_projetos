@@ -29,10 +29,10 @@ public class CalculadoraService {
 
     //Somar com DBA
     public Long somar_dba(Long id){
-        CalculadoraModel calculadoraModel = repository.findById(id)
+        CalculadoraModel calculadoraModel = calculadoraRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Registro nao encontrado no banco."));
 
-        return calculadoraModel.GetNumber_1() + calculadoraModel.GetNumber_2();
+        return calculadoraModel.getNumber_1() + calculadoraModel.getNumber_2();
     }
 
 

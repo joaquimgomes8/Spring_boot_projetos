@@ -1,5 +1,7 @@
 package com.project_test.Project.test.controller;
 import java.util.List;
+
+import org.hibernate.validator.constraints.IpAddress;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import com.project_test.Project.test.model.CalculadoraModel;
@@ -38,7 +40,12 @@ public class CalculadoraController {
         return calculadoraService.somar(number_1, number_2);
     }
 
+    @GetMapping("/somar_dba/{id}")
+    public Long somar_dba(@PathVariable Long id) {
+        return calculadoraService.somar_dba(id);
+    }
 
 
 
+//fim
 }
