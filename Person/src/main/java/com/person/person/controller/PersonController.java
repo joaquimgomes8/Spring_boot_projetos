@@ -5,6 +5,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import org.slf4j.Logger;
@@ -37,6 +39,16 @@ public class PersonController {
     @PostMapping("/post")
     public Person salvar(@RequestBody Person person){
         return personService.salvar(person);
+    }
+
+    @PostMapping("/postHtml")
+    public Person salvar_html(@RequestBody Person person) {
+        return personService.salvar_html(
+                person.getName(),
+                person.getEmail(),
+                person.getPassword(),
+                person.getDate_of_birth()
+        );
     }
 
     @DeleteMapping("/delete/{id}")

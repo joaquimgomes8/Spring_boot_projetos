@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -33,6 +34,18 @@ public class PersonService {
 
     //Post simples JSON
     public Person salvar(Person person){
+        return personRepository.save(person);
+    }
+
+    //Post HTML
+    public Person salvar_html(String name, String email, Long password, LocalDate date_of_birth){
+        Person person = new Person();
+
+        person.setName(name);
+        person.setEmail(email);
+        person.setPassword(password);
+        person.setDate_of_birth(date_of_birth);
+
         return personRepository.save(person);
     }
 

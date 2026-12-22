@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Person test</title>
+    <style>
+        .input_form{
+            display: flex;
+            flex-direction: column;
+        }
+        .input{
+            max-height: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <button onclick="findAll()">Mostrar resultados</button>
+
+        <div id="resultado">
+            Mostrar os resultados
+        </div>
+
+        <p></p>
+
+        <div class="input_form">
+            <h4>Cadastrar informações</h4>
+
+            <label>Nome:</label>
+            <input type="text" id="name" name="name" class="input" placeholder="Digite o nome">
+
+            <label>Email:</label>
+            <input type="email" id="email" name="email" placeholder="Digite o email">
+
+            <label>Password:</label>
+            <input type="password" id="password" name="password" placeholder="Digite a senha">
+
+            <label>Data de nascimento:</label>
+            <input type="date" id="date_of_birth" name="date_of_birth" placeholder="Digite a data de nascimento">
+
+            <button onclick="postHtml()">Enviar</button>
+            <div id="mensagem"></div>
+        </div>
+
+    </div>
+
+<script>
+
+    async function postHtml() {
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const date_of_birth = document.getElementById("date_of_birth").value;
+        const mensagem = document.getElementById("mensagem");
+
+        try {
+            const resposta = await fetch("/person/postHtml", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    password: password,
+                    date_of_birth: date_of_birth
+                })
+            });
+            if (!resposta.ok) {
+                throw new Error("Erro HTTP: " + resposta.status);
+            }
+            const pessoa = await resposta.json();
+            mensagem.innerHTML = "Cadastro realizado! ID: " + pessoa.id;
+        } catch (erro) {
+            console.error("Erro completo:", erro);
+            mensagem.innerHTML = "Erro: " + erro.message;
+        }
+    }
+
+
+
+    async function findAll() {
+
+        const resultado = document.getElementById("resultado");
+
+        try {
+            resultado.innerHTML = "Carregando...";
+            const resposta = await fetch("/person/findall");
+            console.log("Status:", resposta.status);
+            if (!resposta.ok) {
+                throw new Error("Erro HTTP: " + resposta.status);
+            }
+            const pessoas = await resposta.json();
+            console.log("Dados recebidos:", pessoas);
+            resultado.innerHTML = "";
+            pessoas.forEach(pessoa => {
+                resultado.innerHTML += `
+                <p>
+                    ID: ${pessoa.id} |
+                    Nome: ${pessoa.name} |
+                    Password: ${pessoa.password} |
+                    Data de Nascimento: ${pessoa.date_of_birth}
+                </p>
+            `;
+            });
+            if (pessoas.length === 0) {
+                resultado.innerHTML = "Nenhuma pessoa cadastrada.";
+            }
+        } catch (erro) {
+            console.error("Erro:", erro);
+            resultado.innerHTML = "Erro ao carregar os registros.";
+        }
+    }
+
+
+</script>
+</body>
+</html>
