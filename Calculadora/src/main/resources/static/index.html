@@ -7,9 +7,18 @@
 </head>
 <body>
     <h1>Calculadora</h1>
-    <label>Digite o 1º numero:</label>
-    <input type="number" id="number_1" name="number_1" placeholder="numero" inputmode="numeric">
-    <label>Digite o 1º numero:</label>
-    <input type="number" id="number_2" name="number_1" placeholder="numero" inputmode="numeric">
+
+    <div id="button">
+        <form action="/calculadora/post_html" method="POST">
+            <label>Digite o 1º numero:</label>
+            <input type="number" id="number_1" name="number_1" placeholder="numero" inputmode="numeric" required>
+
+            <label>Digite o 2º numero:</label>
+            <input type="number" id="number_2" name="number_2" placeholder="numero" inputmode="numeric" required>
+
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+
 </body>
 </html>

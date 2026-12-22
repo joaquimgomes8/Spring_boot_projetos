@@ -34,9 +34,5 @@ public class CalculadoraService {
 
         return calculadoraModel.getNumber_1() + calculadoraModel.getNumber_2();
     }
-
-
-
-
     // Fim
 }
