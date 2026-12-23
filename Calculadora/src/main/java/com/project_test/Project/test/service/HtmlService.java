@@ -1,8 +1,6 @@
 package com.project_test.Project.test.service;
-import java.util.List;
-import com.project_test.Project.test.controller.CalculadoraController;
 import org.springframework.stereotype.Service;
-import com.project_test.Project.test.model.CalculadoraModel;
+import com.project_test.Project.test.model.Calculadora;
 import com.project_test.Project.test.repository.CalculadoraRepository;
 
 @Service
@@ -13,11 +11,11 @@ public class HtmlService {
         this.calculadoraRepository = calculadoraRepository;
     }
 
-    public CalculadoraModel save(Long number_1, Long number_2) {
-        CalculadoraModel calculadoraModel = new CalculadoraModel();
-        calculadoraModel.setNumber_1(number_1);
-        calculadoraModel.setNumber_2(number_2);
+    public Calculadora save(Long number_1, Long number_2) {
+        Calculadora calculadora = new Calculadora();
+        calculadora.setNumber_1(number_1);
+        calculadora.setNumber_2(number_2);
 
-        return calculadoraRepository.save(calculadoraModel);
+        return calculadoraRepository.save(calculadora);
     }
 }

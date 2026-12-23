@@ -1,5 +1,4 @@
 package com.project_test.Project.test.model;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -8,7 +7,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "tb_calculadora")
-public class CalculadoraModel{
+public class Calculadora {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
@@ -18,7 +17,7 @@ public class CalculadoraModel{
     //@NotBlank(message = "Numero 2 é obrigatorio!")
     private Long number_2;
 
-    public CalculadoraModel(){
+    public Calculadora(){
 
     }
 

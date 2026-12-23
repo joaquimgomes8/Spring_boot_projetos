@@ -1,7 +1,7 @@
 package com.project_test.Project.test.service;
 import java.util.List;
 import org.springframework.stereotype.Service;
-import com.project_test.Project.test.model.CalculadoraModel;
+import com.project_test.Project.test.model.Calculadora;
 import com.project_test.Project.test.repository.CalculadoraRepository;
 
 @Service
@@ -13,13 +13,13 @@ public class CalculadoraService {
     }
 
     //Get
-    public List<CalculadoraModel> findAll() {
+    public List<Calculadora> findAll() {
         return calculadoraRepository.findAll();
     }
 
     //Post
-    public CalculadoraModel save(CalculadoraModel calculadoraModel) {
-        return calculadoraRepository.save(calculadoraModel);
+    public Calculadora save(Calculadora calculadora) {
+        return calculadoraRepository.save(calculadora);
     }
 
     //Somar number_1 + number_2
@@ -29,10 +29,10 @@ public class CalculadoraService {
 
     //Somar com DBA
     public Long somar_dba(Long id){
-        CalculadoraModel calculadoraModel = calculadoraRepository.findById(id)
+        Calculadora calculadora = calculadoraRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Registro nao encontrado no banco."));
 
-        return calculadoraModel.getNumber_1() + calculadoraModel.getNumber_2();
+        return calculadora.getNumber_1() + calculadora.getNumber_2();
     }
     // Fim
 }

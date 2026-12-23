@@ -5,7 +5,7 @@ import com.project_test.Project.test.service.HtmlService;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import com.project_test.Project.test.model.CalculadoraModel;
+import com.project_test.Project.test.model.Calculadora;
 import com.project_test.Project.test.service.CalculadoraService;
 
 import org.slf4j.Logger;
@@ -41,14 +41,14 @@ public class CalculadoraController {
     //Get
     @GetMapping("/findall")
     @ResponseBody
-    public List<CalculadoraModel> findAll() {
+    public List<Calculadora> findAll() {
         return calculadoraService.findAll();
     }
 
     // Post
     @PostMapping("/post")
     @ResponseBody
-    public CalculadoraModel postMethodName(@RequestBody CalculadoraModel entity) {
+    public Calculadora postMethodName(@RequestBody Calculadora entity) {
         return calculadoraService.save(entity);
     }
 
@@ -77,7 +77,7 @@ public class CalculadoraController {
         try {
             htmlService.save(number_1, number_2);
             logger.info("Número salvo com sucesso: {} e {}", number_1, number_2);
-            return "redirect:/calculadora/";
+            return "redirect:/index.html";
 
         } catch (Exception e) {
             logger.error("Erro ao salvar número: {} e {}", number_1, number_2, e);
