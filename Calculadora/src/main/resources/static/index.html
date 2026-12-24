@@ -1,32 +1,142 @@
-    <!DOCTYPE html>
-<html lang="en">
+
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculadora</title>
+
+    <style>
+        body {
+            background-color: #f2f2f2;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .calculadora {
+            background-color: white;
+            width: 280px;
+            padding: 20px;
+            margin: 20px auto;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        #display {
+            background-color: #eee;
+            padding: 15px;
+            margin-bottom: 10px;
+            text-align: right;
+            font-size: 24px;
+            min-height: 28px;
+            border: 1px solid #ccc;
+        }
+
+        .botoes {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+        }
+
+        button {
+            padding: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            background-color: #e6e6e6;
+            border-radius: 4px;
+        }
+
+        .operador {
+            background-color: #d9e8f5;
+        }
+
+        .igual {
+            background-color: #c8e6c9;
+        }
+
+        .limpar {
+            background-color: #f5cccc;
+        }
+
+        #button {
+            margin-top: 25px;
+            border-top: 1px solid #ccc;
+            padding-top: 20px;
+        }
+
+        input {
+            width: 95%;
+            padding: 8px;
+            margin: 5px 0 15px;
+        }
+
+        #div_resultado {
+            margin-top: 20px;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Calculadora</h1>
+
+<h1>Calculadora</h1>
+
+<div class="calculadora">
+
+    <div id="display">0</div>
+
+    <div class="botoes">
+
+        <button onclick="digitar('7')">7</button>
+        <button onclick="digitar('8')">8</button>
+        <button onclick="digitar('9')">9</button>
+        <button class="operador" onclick="operar('/')">/</button>
+
+        <button onclick="digitar('4')">4</button>
+        <button onclick="digitar('5')">5</button>
+        <button onclick="digitar('6')">6</button>
+        <button class="operador" onclick="operar('*')">*</button>
+
+        <button onclick="digitar('1')">1</button>
+        <button onclick="digitar('2')">2</button>
+        <button onclick="digitar('3')">3</button>
+        <button class="operador" onclick="operar('-')">-</button>
+
+        <button onclick="digitar('0')">0</button>
+        <button onclick="calcular()" class="igual">=</button>
+        <button onclick="limpar()" class="limpar">C</button>
+        <button class="operador" onclick="operar('+')">+</button>
+
+    </div>
 
     <div id="button">
-        <form action="/calculadora/post_html" method="POST">
-            <label>Digite o 1º numero:</label>
-            <input type="number" id="number_1" name="number_1" placeholder="numero" inputmode="numeric" required>
 
-            <label>Digite o 2º numero:</label>
-            <input type="number" id="number_2" name="number_2" placeholder="numero" inputmode="numeric" required>
+        <form action="/calculadora/post_html" method="POST">
+
+            <label>Digite o 1º número:</label>
+            <input type="number" id="number_1" name="number_1" required>
+
+            <label>Digite o 2º número:</label>
+            <input type="number" id="number_2" name="number_2" required>
 
             <button type="submit">Enviar para o banco</button>
-            <button type="submit">Somar</button>
+
         </form>
+
+        <div id="div_resultado">
+            <h3>Resultado</h3>
+        </div>
+
     </div>
 
-    <p></p>
+</div>
 
-    <div class="div_resultado">
-        <h3>Resultado</h3>
-    </div>
-
+<script src="script.js"></script>
 
 </body>
 </html>

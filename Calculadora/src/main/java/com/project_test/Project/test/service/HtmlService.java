@@ -11,6 +11,7 @@ public class HtmlService {
         this.calculadoraRepository = calculadoraRepository;
     }
 
+    // HTML -> DBA
     public Calculadora save(Long number_1, Long number_2) {
         Calculadora calculadora = new Calculadora();
         calculadora.setNumber_1(number_1);
