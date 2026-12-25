@@ -1,142 +1,111 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora</title>
-
+    <title>Minha Página</title>
     <style>
         body {
-            background-color: #f2f2f2;
             font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             margin: 0;
-            padding: 30px;
+            padding-top: 40px;
         }
 
         h1 {
-            text-align: center;
+            margin: 0 0 20px;
+            font-size: 24px;
         }
 
-        .calculadora {
-            background-color: white;
-            width: 280px;
-            padding: 20px;
-            margin: 20px auto;
+        #calculadora {
+            background: #fff;
             border: 1px solid #ccc;
-            border-radius: 5px;
+            border-radius: 6px;
+            padding: 16px;
+            white-space: nowrap;   /* mantém 4 botões por linha; os <br> quebram as linhas */
         }
 
         #display {
-            background-color: #eee;
-            padding: 15px;
-            margin-bottom: 10px;
-            text-align: right;
-            font-size: 24px;
-            min-height: 28px;
+            box-sizing: border-box;
+            width: 272px;
+            height: 55px;
             border: 1px solid #ccc;
-        }
-
-        .botoes {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 5px;
+            border-radius: 4px;
+            background: #fafafa;
+            padding: 12px;
+            margin-bottom: 12px;
+            text-align: right;
+            font-size: 28px;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: rtl;
         }
 
         button {
-            padding: 12px;
-            font-size: 16px;
-            cursor: pointer;
-            border: 1px solid #ccc;
-            background-color: #e6e6e6;
+            width: 60px;
+            height: 50px;
+            margin: 4px 2px;
+            font-size: 20px;
+            border: 1px solid #bbb;
             border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .numero {
+            background: #fff;
         }
 
         .operador {
-            background-color: #d9e8f5;
-        }
-
-        .igual {
-            background-color: #c8e6c9;
-        }
-
-        .limpar {
-            background-color: #f5cccc;
-        }
-
-        #button {
-            margin-top: 25px;
-            border-top: 1px solid #ccc;
-            padding-top: 20px;
-        }
-
-        input {
-            width: 95%;
-            padding: 8px;
-            margin: 5px 0 15px;
-        }
-
-        #div_resultado {
-            margin-top: 20px;
+            background: #e0e0e0;
         }
     </style>
 </head>
-
 <body>
+    <h1>Calculadora</h1>
 
-<h1>Calculadora</h1>
+    <form id="calculadora">
+        <div id="display">0</div>
 
-<div class="calculadora">
+        <button type="button" class="numero" id="numero_7" onclick="digitar_numero(7)">7</button>
+        <button type="button" class="numero" id="numero_8" onclick="digitar_numero(8)">8</button>
+        <button type="button" class="numero" id="numero_9" onclick="digitar_numero(9)">9</button>
+        <button type="button" class="operador">/</button>
+        <br>
+        <button type="button" class="numero" id="numero_4" onclick="digitar_numero(4)">4</button>
+        <button type="button" class="numero" id="numero_5" onclick="digitar_numero(5)">5</button>
+        <button type="button" class="numero" id="numero_6" onclick="digitar_numero(6)">6</button>
+        <button type="button" class="operador">*</button>
+        <br>
+        <button type="button" class="numero" id="numero_1" onclick="digitar_numero(1)">1</button>
+        <button type="button" class="numero" id="numero_2" onclick="digitar_numero(2)">2</button>
+        <button type="button" class="numero" id="numero_3" onclick="digitar_numero(3)">3</button>
+        <button type="button" class="operador">-</button>
+        <br>
+        <button type="button" class="operador">+</button>
+        <button type="button" class="limpar" onclick="apagar_numero()">Clean</button>
+    </form>
+<script>
+    const display = document.getElementsByClassName("display")
 
-    <div id="display">0</div>
+    function digitar_numero(number) {
+        let display = document.getElementById("display");
 
-    <div class="botoes">
-
-        <button onclick="digitar('7')">7</button>
-        <button onclick="digitar('8')">8</button>
-        <button onclick="digitar('9')">9</button>
-        <button class="operador" onclick="operar('/')">/</button>
-
-        <button onclick="digitar('4')">4</button>
-        <button onclick="digitar('5')">5</button>
-        <button onclick="digitar('6')">6</button>
-        <button class="operador" onclick="operar('*')">*</button>
-
-        <button onclick="digitar('1')">1</button>
-        <button onclick="digitar('2')">2</button>
-        <button onclick="digitar('3')">3</button>
-        <button class="operador" onclick="operar('-')">-</button>
-
-        <button onclick="digitar('0')">0</button>
-        <button onclick="calcular()" class="igual">=</button>
-        <button onclick="limpar()" class="limpar" id="limpar_button">C</button>
-        <button class="operador" onclick="operar('+')">+</button>
-
-    </div>
-
-    <div id="button">
-
-        <form action="/calculadora/post_html" method="POST">
-
-            <label>Digite o 1º número:</label>
-            <input type="number" id="number_1" name="number_1" required>
-
-            <label>Digite o 2º número:</label>
-            <input type="number" id="number_2" name="number_2" required>
-
-            <button type="submit">Enviar para o banco</button>
-
-        </form>
-
-        <div id="div_resultado">
-            <h3>Resultado</h3>
-        </div>
-
-    </div>
-
-</div>
-
-<script src="script.js"></script>
-
+        if (display.innerText === "0") {
+            display.innerText = number;
+        } else {
+            display.innerText += number;
+        }
+    }
+    function apagar_numero(){
+        document.getElementById("display"). innerText = 0;
+    }
+    function somar(){
+        const number_1 = document.getElementById(display)
+        document.getElementById("display"). innerText = 0;
+    }
+</script>
 </body>
 </html>
