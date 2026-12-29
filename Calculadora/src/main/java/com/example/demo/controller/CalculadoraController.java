@@ -1,8 +1,12 @@
 package com.example.demo.controller;
 
+import com.example.demo.model.Calculadora;
 import com.example.demo.service.CalculadoraService;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 @RequestMapping("/calculadora")
@@ -16,68 +20,91 @@ public class CalculadoraController {
         this.calculadoraService = booksService;
     }
 
+    @GetMapping("/historico")
+    public List<Calculadora> historico_ultimos() {
+        return calculadoraService.historico_ultimos();
+    }
+
     @PostMapping("/somar")
     public double somar(@RequestParam double a, @RequestParam double b) {
-        return calculadoraService.somar_postman(a, b);
+        return calculadoraService.somar(a, b);
     }
 
     @PostMapping("/somar_dba")
-    public double somar_postman(
+    public double somar_dba(
             @RequestParam double a,
             @RequestParam double b) {
 
-        return calculadoraService.somar_postman_dba(a, b);
+        return calculadoraService.somar_dba(a, b);
     }
 
-    @PostMapping("/subtracao")
+    @PostMapping("/subtrair")
     public double subtrair(@RequestParam double a, @RequestParam double b) {
-        return calculadoraService.subtrair_postman(a, b);
+        return calculadoraService.subtrair(a, b);
     }
 
-    @PostMapping("/subtracao_dba")
-    public double subtrair_postman(
+    @PostMapping("/subtrair_dba")
+    public double subtrair_dba(
             @RequestParam double a,
             @RequestParam double b) {
 
-        return calculadoraService.sub_postman_dba(a, b);
+        return calculadoraService.subtrair_dba(a, b);
     }
 
     @PostMapping("/multiplicar")
     public double multiplicar(@RequestParam double a, @RequestParam double b) {
-        return calculadoraService.multiplicar_postman(a, b);
+        return calculadoraService.multiplicar(a, b);
     }
 
-    @PostMapping("/mult_dba")
-    public double multiplicar_postman(
+    @PostMapping("/multiplicar_dba")
+    public double multiplicar_dba(
             @RequestParam double a,
             @RequestParam double b) {
 
-        return calculadoraService.mult_postman_dba(a, b);
+        return calculadoraService.multiplicar_dba(a, b);
     }
 
     @PostMapping("/dividir")
     public double dividir(@RequestParam double a, @RequestParam double b) {
-        return calculadoraService.dividir_postman(a, b);
+        return calculadoraService.dividir(a, b);
     }
 
     @PostMapping("/dividir_dba")
-    public double dividir_postman(
+    public double dividir_dba(
             @RequestParam double a,
             @RequestParam double b) {
 
-        return calculadoraService.dividir_postman_dba(a, b);
+        return calculadoraService.dividir_dba(a, b);
     }
 
     @PostMapping("/potencia")
     public double potencia(@RequestParam double a, @RequestParam double b) {
-        return calculadoraService.potencia_postman(a, b);
+        return calculadoraService.potencia(a, b);
     }
 
     @PostMapping("/potencia_dba")
-    public double potencia_postman(
+    public double potencia_dba(
             @RequestParam double a,
             @RequestParam double b) {
 
-        return calculadoraService.potencia_postman_dba(a, b);
+        return calculadoraService.potencia_dba(a, b);
     }
+
+    @PostMapping("/resto_divisao")
+    public double resto_divisao(@RequestParam double a, @RequestParam double b){
+        return calculadoraService.resto_divisao(a,b);
+    }
+
+    @PostMapping("/resto_divisao_dba")
+    public double resto_divisao_dba(
+            @RequestParam double a,
+            @RequestParam double b) {
+
+        return calculadoraService.resto_divisao_dba(a,b);
+    }
+
+
+
+
+// The end Controller
 }
