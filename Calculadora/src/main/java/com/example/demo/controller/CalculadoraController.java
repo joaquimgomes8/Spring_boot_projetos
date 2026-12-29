@@ -20,10 +20,13 @@ public class CalculadoraController {
         this.calculadoraService = booksService;
     }
 
+    // --------------------------------------------------------------------------------
+
     @GetMapping("/historico")
-    public List<Calculadora> historico_ultimos() {
-        return calculadoraService.historico_ultimos();
+    public List<Calculadora> ultimos10() {
+        return calculadoraService.ultimos10();
     }
+
 
     @PostMapping("/somar")
     public double somar(@RequestParam double a, @RequestParam double b) {

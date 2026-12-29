@@ -23,14 +23,9 @@ public class CalculadoraService {
 
     // ------------------------------------------------------------------------------------
 
-    public List<Historico> historico_ultimos() {
-
-        Historico historico = new Historico();
-
-        return historico.calculadoraRepository.findTop10ByOrderByIdDesc();   // minúsculo
+    public List<Calculadora> ultimos10(){
+        return calculadoraRepository.findTop10ByOrderByIdDesc();
     }
-
-
 
     // ----------------------------------------------------------------------------------
 
