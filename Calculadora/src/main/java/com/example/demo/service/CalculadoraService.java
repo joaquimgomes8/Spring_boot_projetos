@@ -36,6 +36,10 @@ public class CalculadoraService {
         return calculadoraRepository.findAllQuery();
     }
 
+    public List<Calculadora> findOperacaoLike(String texto){
+        return calculadoraRepository.findOperacaoLike(texto);
+    }
+
     // ----------------------------------------------------------------------------------
 
     public double somar(double a, double b) {

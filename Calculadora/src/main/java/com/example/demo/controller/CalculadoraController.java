@@ -38,6 +38,11 @@ public class CalculadoraController {
     public List<Calculadora> findAllQuery(){
         return calculadoraService.findAllQuery();
     }
+
+    @GetMapping("/findoperacaolike/buscar")
+    public List<Calculadora> findOperacaoLike(@RequestParam String texto){
+        return calculadoraService.findOperacaoLike(texto);
+    }
     // --------------------------------------------------------------------------------
 
     @PostMapping("/somar")
