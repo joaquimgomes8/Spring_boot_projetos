@@ -2,11 +2,13 @@ package com.example.demo.controller;
 
 import com.example.demo.model.Calculadora;
 import com.example.demo.service.CalculadoraService;
+import org.hibernate.dialect.lock.OptimisticEntityLockException;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/calculadora")
@@ -20,13 +22,18 @@ public class CalculadoraController {
         this.calculadoraService = booksService;
     }
 
-    // --------------------------------------------------------------------------------
+    // QUERY REPOSITORY--------------------------------------------------------------------------------
 
-    @GetMapping("/historico")
-    public List<Calculadora> ultimos10() {
-        return calculadoraService.ultimos10();
+    @GetMapping("/findresultado")
+    public List<Calculadora> findResultado(){
+        return calculadoraService.findResultado();
     }
 
+    @GetMapping("/findoperacaoforid/{id}")
+    public Optional<String> findOperacaoForId(@PathVariable Long id){
+        return calculadoraService.findOperacaoForId(id);
+    }
+    // --------------------------------------------------------------------------------
 
     @PostMapping("/somar")
     public double somar(@RequestParam double a, @RequestParam double b) {

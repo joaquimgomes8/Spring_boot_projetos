@@ -2,13 +2,13 @@ package com.example.demo.service;
 
 import com.example.demo.controller.CalculadoraController;
 import com.example.demo.model.Calculadora;
-import com.example.demo.model.Historico;
 import com.example.demo.repository.CalculadoraRepository;
 import org.springframework.stereotype.Service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CalculadoraService {
@@ -21,10 +21,15 @@ public class CalculadoraService {
         this.calculadoraRepository = calculadoraRepository;
     }
 
-    // ------------------------------------------------------------------------------------
+    // QUERT REPOSITORY ------------------------------------------------------------------------------------
 
-    public List<Calculadora> ultimos10(){
-        return calculadoraRepository.findTop10ByOrderByIdDesc();
+
+    public List<Calculadora> findResultado( ){
+        return calculadoraRepository.findResultado();
+    }
+
+    public Optional<String> findOperacaoForId(Long id){
+        return calculadoraRepository.findOperacaoForId(id);
     }
 
     // ----------------------------------------------------------------------------------
