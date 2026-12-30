@@ -33,6 +33,11 @@ public class CalculadoraController {
     public Optional<String> findOperacaoForId(@PathVariable Long id){
         return calculadoraService.findOperacaoForId(id);
     }
+
+    @GetMapping("/findallquery")
+    public List<Calculadora> findAllQuery(){
+        return calculadoraService.findAllQuery();
+    }
     // --------------------------------------------------------------------------------
 
     @PostMapping("/somar")

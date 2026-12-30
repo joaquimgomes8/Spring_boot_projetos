@@ -32,6 +32,10 @@ public class CalculadoraService {
         return calculadoraRepository.findOperacaoForId(id);
     }
 
+    public List<Calculadora> findAllQuery(){
+        return calculadoraRepository.findAllQuery();
+    }
+
     // ----------------------------------------------------------------------------------
 
     public double somar(double a, double b) {

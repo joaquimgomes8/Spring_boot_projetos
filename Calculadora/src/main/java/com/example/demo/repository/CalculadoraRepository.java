@@ -22,6 +22,11 @@ public interface CalculadoraRepository extends JpaRepository<Calculadora, Long> 
         nativeQuery = true)
     Optional<String> findOperacaoForId(@Param("id") Long id);
 
+    // FIN ALL
+    @Query(value = "SELECT * FROM tb_calculadora",
+        nativeQuery = true)
+    List<Calculadora> findAllQuery();
+
 
 
 
